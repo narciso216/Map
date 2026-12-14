@@ -9,3 +9,38 @@ const filterButtons=[...document.querySelectorAll('[data-filter]')],places=[...d
 const params=new URLSearchParams(location.search),initialFilter=params.get('tag');if(initialFilter&&filterButtons.some(b=>b.dataset.filter===initialFilter)){filterButtons.find(b=>b.dataset.filter==='all').setAttribute('aria-pressed','false');filterButtons.find(b=>b.dataset.filter===initialFilter).setAttribute('aria-pressed','true');places.forEach(card=>card.hidden=!card.dataset.place.split(' ').includes(initialFilter))}
 const faqAnswers={transport:'先選定想去的區域，再查好去程和回程。南庄可查看台灣好行南庄線；山線景點較分散，安排轉乘或自駕會更彈性。班次可能調整，出發前請以業者公告為準。',family:'可以考慮飛牛牧場、蓬萊溪護魚步道等親近自然的行程。帶孩子出門記得先確認開放資訊、步道狀況和交通方式，也留一些休息時間。',couple:'可以安排勝興車站與龍騰斷橋的山城散步，或到南庄老街吃小點、慢慢逛。建議集中在同一區域，留時間享受沿途風景。',food:'可以從客家粄條、客家小炒、米食點心和南庄桂花風味開始。店家供應與營業時間各有不同，出發前先查看最新資訊或訂位。',rain:'雨天可以優先安排有室內空間的展館、文化館或室內體驗活動；各場館開放時間可能不同，出門前先查官方公告，也準備一個備案行程。',planning:'第一次來苗栗，一天安排 2 至 3 個相近區域的景點通常較從容。景點間距離、交通班次和同行者步調都要一起考量，別把行程排得太滿。'};
 const transcript=document.querySelector('[data-chat-transcript]');document.querySelectorAll('[data-faq]').forEach(button=>button.addEventListener('click',()=>{if(!transcript)return;const question=document.createElement('div');question.className='chat-message chat-user';const questionText=document.createElement('p');questionText.textContent=button.textContent.trim();question.append(questionText);const answer=document.createElement('div');answer.className='chat-message chat-bot';const avatar=document.createElement('span');avatar.className='chat-avatar';avatar.textContent='汶';const answerText=document.createElement('p');answerText.textContent=faqAnswers[button.dataset.faq];answer.append(avatar,answerText);transcript.append(question,answer);answer.scrollIntoView({behavior:'smooth',block:'nearest'})}));
+const wenbaoStories=[
+  '南庄的桂花香飄過老街時，汶寶遇見一位店家分享自家做的桂花點心。旅人停下來聊幾句，午後就多了一份暖暖的人情味。',
+  '勝興車站旁，汶寶聽見旅人聊起第一次搭火車來三義的回憶。老車站把不同世代的故事接在一起，也讓今天的散步有了新記憶。',
+  '龍騰斷橋靜靜站在山林間，汶寶提醒大家放慢腳步、好好欣賞前人留下的工藝。每一次用心守護，都讓地方故事繼續被看見。',
+  '在三義木雕街，汶寶看到木雕師傅細心打磨作品。木頭在耐心與巧手下有了新模樣，來訪的人也帶走一段對工藝的欣賞。',
+  '大湖草莓季，汶寶和一家人提著小籃子走進果園。孩子找到紅透的草莓時全家一起笑了，甜甜的果香成了那天最好的紀念。',
+  '後龍好望角的海風吹來，汶寶和旅伴站在觀景處看著遠方。有人拍下風車與海岸，有人只想安靜吹風，每種旅行步調都很好。',
+  '苗栗的田野轉成金黃色時，汶寶遇到農家分享收成的喜悅。大家珍惜每一碗米飯，也更懂得土地和日常生活緊緊相連。',
+  '一碗熱騰騰的客家粄條端上桌，汶寶聽店家介紹熟悉的家常味。旅人吃得滿足，也把這份簡單的幸福記進苗栗旅行筆記。',
+  '客家小炒上桌後，汶寶看著一家人把菜餚分著吃。筷子來回、話題不停，原來一起分享就是最熱鬧的餐桌風景。',
+  '菜包蒸好時香氣從蒸籠裡冒出來，汶寶想起長輩和孩子一起揉米糰的畫面。手作點心讓一家人把好時光也包進其中。',
+  '山城午後來碗桂花湯圓，汶寶說這份甜不必趕著吃完。坐下來看看街景、聊聊今天遇見的人，就是旅行最舒服的片刻。',
+  '茶園裡的主人為汶寶泡了一壺茶，從茶葉香氣聊到山裡的天氣。小小一杯茶，讓陌生旅人和在地生活有了溫柔的連結。',
+  '沿著蓬萊溪步道散步時，汶寶提醒大家輕聲觀察溪流和周圍生態。一起珍惜自然、帶走垃圾，讓下一位旅人也能享受清澈風景。',
+  '泰安山林裡，汶寶和旅伴走完步道後找個地方休息。山風吹過、身體放鬆，大家約好下次再來感受不同季節的苗栗。',
+  '桐花季節，山徑旁偶爾落下白色花瓣。汶寶和孩子把它當成大自然送來的小祝福，不摘花，只留下開心的合照和回憶。',
+  '苑裡的藺草編織讓汶寶看見一雙巧手如何把草香變成日常用品。傳統技藝有人願意學、有人願意教，地方文化就能繼續傳下去。',
+  '清晨到獅頭山附近走走，汶寶聽見林間鳥鳴，也遇到早起散步的居民親切問候。旅程從一聲早安開始，心情也跟著明亮起來。',
+  '搭火車穿過苗栗山線與田野，汶寶看著窗外風景慢慢變換。這段不急著抵達的路程，讓旅伴有時間聊天、休息和期待下一站。',
+  '田野邊的小風箏隨風升高，汶寶和孩子一起追著影子跑。沒有複雜安排的一個下午，也能變成全家最喜歡的旅行片段。',
+  '雨停後的老街映著柔和光線，汶寶和店家借了把傘，順便聽到附近哪裡適合散步。旅途中一點點善意，讓陌生地方也像朋友家。',
+  '一家人走進客家文化展館，汶寶陪孩子從生活器物認識以前的日常。孩子問了好多問題，大人也重新想起長輩說過的故事。',
+  '傍晚的苗栗海岸染上橘色，汶寶邀請旅伴先收起手機看一會兒夕陽。大家各自許下小願望，帶著平靜的心情踏上回程。',
+  '旅人找不到路時，附近居民停下來仔細指路，還提醒哪一段散步最舒服。汶寶說，苗栗最美的風景之一，就是願意互相照應的人。',
+  '旅行最後一天，汶寶把車票、茶香和大家的笑聲寫進小本子。她說每個人都能帶著一份苗栗的好心情回家，再把故事分享給下一位旅伴。'
+];
+let wenbaoStoryOrder=[],wenbaoStoryCursor=0,wenbaoClickCount=0;
+const wenbaoButton=document.querySelector('[data-wenbao-character]'),wenbaoDialog=document.querySelector('[data-wenbao-dialog]'),wenbaoStory=document.querySelector('[data-wenbao-story]');
+function nextRandomWenbaoStory(){if(wenbaoStoryCursor>=wenbaoStoryOrder.length){wenbaoStoryOrder=wenbaoStories.map((_,index)=>index);for(let i=wenbaoStoryOrder.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[wenbaoStoryOrder[i],wenbaoStoryOrder[j]]=[wenbaoStoryOrder[j],wenbaoStoryOrder[i]]}wenbaoStoryCursor=0}return wenbaoStories[wenbaoStoryOrder[wenbaoStoryCursor++]]}
+function showNextWenbaoStory(){if(!wenbaoDialog||!wenbaoStory)return;wenbaoStory.textContent=nextRandomWenbaoStory();wenbaoDialog.hidden=false;wenbaoButton?.setAttribute('aria-expanded','true')}
+function ensureCelebrationStatus(){let status=document.querySelector('[data-celebration-status]');if(!status){status=document.createElement('div');status.className='visually-hidden';status.dataset.celebrationStatus='';status.setAttribute('aria-live','polite');document.body.appendChild(status)}return status}
+function dropGoldConfetti(){const layer=document.createElement('div');layer.className='celebration-layer';layer.setAttribute('aria-hidden','true');const colors=['#f5c542','#e4a928','#ffdf70','#d99a18','#fff0a8'];for(let i=0;i<96;i++){const piece=document.createElement('span');piece.className='gold-confetti';piece.style.left=(Math.random()*100)+'vw';piece.style.backgroundColor=colors[i%colors.length];piece.style.setProperty('--delay',(Math.random()*0.8)+'s');piece.style.setProperty('--duration',(2.5+Math.random()*2.5)+'s');piece.style.setProperty('--drift',((Math.random()-0.5)*220)+'px');piece.style.setProperty('--spin',((Math.random()*1440)-720)+'deg');layer.appendChild(piece)}document.body.appendChild(layer);window.setTimeout(()=>layer.remove(),6500);ensureCelebrationStatus().textContent='汶寶送來金色彩帶，恭喜你和汶寶成為好朋友！'}
+function dropNightBloomingJasmine(){const layer=document.createElement('div');layer.className='celebration-layer';layer.setAttribute('aria-hidden','true');const ns='http://www.w3.org/2000/svg';for(let i=0;i<18;i++){const fall=document.createElement('span');fall.className='jasmine-fall';fall.style.left=(Math.random()*100)+'vw';fall.style.setProperty('--delay',(Math.random()*1.8)+'s');fall.style.setProperty('--duration',(4+Math.random()*3)+'s');fall.style.setProperty('--drift',((Math.random()-0.5)*260)+'px');fall.style.setProperty('--spin',((Math.random()*900)-450)+'deg');const flower=document.createElementNS(ns,'svg');flower.setAttribute('viewBox','0 0 100 100');flower.setAttribute('aria-hidden','true');for(let petal=0;petal<5;petal++){const ellipse=document.createElementNS(ns,'ellipse');ellipse.setAttribute('cx','50');ellipse.setAttribute('cy','27');ellipse.setAttribute('rx','12');ellipse.setAttribute('ry','22');ellipse.setAttribute('transform','rotate('+(petal*72)+' 50 50)');ellipse.setAttribute('fill','#fffdf5');ellipse.setAttribute('stroke','#d8c99c');ellipse.setAttribute('stroke-width','2');flower.appendChild(ellipse)}const center=document.createElementNS(ns,'circle');center.setAttribute('cx','50');center.setAttribute('cy','50');center.setAttribute('r','7');center.setAttribute('fill','#e8c861');flower.appendChild(center);fall.appendChild(flower);layer.appendChild(fall)}document.body.appendChild(layer);window.setTimeout(()=>layer.remove(),9000);ensureCelebrationStatus().textContent='汶寶邀請夜合花落在頁面上，送給你一份客庄的祝福。'}
+function handleWenbaoClick(){wenbaoClickCount++;showNextWenbaoStory();if(wenbaoClickCount===5)dropGoldConfetti();if(wenbaoClickCount===10)dropNightBloomingJasmine()}
+wenbaoButton?.addEventListener('click',handleWenbaoClick);document.querySelector('[data-wenbao-next]')?.addEventListener('click',showNextWenbaoStory);

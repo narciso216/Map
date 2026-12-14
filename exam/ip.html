@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="認識慢遊苗栗的旅伴汶寶與福寶，並向汶寶詢問苗栗旅遊常見問題。">
+  <meta name="description" content="認識慢遊苗栗的旅伴汶寶與福寶，向汶寶聽苗栗旅遊故事。">
   <title>汶寶及福寶｜慢遊苗栗</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
 <body><div data-site-header></div><main>
@@ -16,7 +16,7 @@
       <article class="story-card"><p class="eyebrow">MEET WEN-BAO</p><h2>汶寶｜好奇的帶路人</h2><p>汶寶喜歡沿著小路探險，最常把路邊的小吃和有趣的地方記在旅行筆記裡。比起趕著打卡，他更想帶大家多停一下，聽聽店家怎麼介紹自己的家鄉。</p><p>適合一起：找客家小吃、規劃親子散步、探索第一次來的地方。</p></article>
       <article class="story-card"><p class="eyebrow">MEET FU-BAO</p><h2>福寶｜慢慢生活的收藏家</h2><p>福寶喜歡收藏旅行中的小風景：山裡一陣風、老街的桂花香，還有大家坐下來吃飯時的笑聲。她總會提醒旅伴，留點時間給意外遇見的好風景。</p><p>適合一起：挑選山城午後行程、發現季節小旅行、享受兩個人的慢步調。</p></article>
     </div>
-    <section class="section chat-section">
+    <section class="chat-section" aria-label="汶寶旅遊小信箱與苗栗故事">
       <div class="chat-box"><p class="eyebrow">CHAT WITH WEN-BAO</p><h2>汶寶旅遊小信箱</h2><p>點選常見問題，汶寶就會回覆你。想問其他客語或苗栗旅遊問題，可以前往客語 GPT 詢問。</p>
         <div class="chat-transcript" data-chat-transcript aria-live="polite" aria-relevant="additions text"><div class="chat-message chat-bot"><span class="chat-avatar">汶</span><p>嗨！我是汶寶。第一次來苗栗不知道從哪裡開始嗎？點選下面的問題，我來幫你整理旅行小提醒。</p></div></div>
         <div class="chat-prompts" aria-label="常見問題">
@@ -29,7 +29,19 @@
           <a class="chat-other" href="https://gohakka.org/hakkagpt" target="_blank" rel="noopener noreferrer" aria-label="其他問題，前往客語 GPT">其他 ↗</a>
         </div>
       </div>
+      <aside class="wenbao-stage" aria-label="汶寶的苗栗故事">
+        <p class="wenbao-stage-label">MIAOLI STORY TIME · 苗栗故事時間</p>
+        <div class="wenbao-speech" id="wenbao-dialog" data-wenbao-dialog role="status" aria-live="polite" hidden>
+          <div class="wenbao-speech-heading"><span>汶寶的小故事</span></div>
+          <p data-wenbao-story></p>
+          <button type="button" class="wenbao-next" data-wenbao-next>再聽一則故事 ↗</button>
+        </div>
+        <button class="wenbao-character" type="button" data-wenbao-character aria-controls="wenbao-dialog" aria-expanded="false" aria-label="點擊汶寶，聽一則苗栗故事">
+          <img src="images/汶寶.png" alt="">
+          <span>點一下汶寶，聽一則苗栗故事</span>
+        </button>
+      </aside>
     </section>
-    <div class="notice"><b>角色設定備註</b>這一版依照線框圖先建立人物介紹與互動文字，圖片位置維持空白。角色個性、外觀與世界觀可以再依你的設定逐步調整。</div>
   </section>
 </main><div data-site-footer></div></body></html>
+
